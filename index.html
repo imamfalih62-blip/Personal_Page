@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Imam Falih Ibnu Dar</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F5F3EE;
+  --ink:#1A1A2E;
+  --red:#FF4D2E;
+  --green:#4CAF7D;
+  --muted:#8A8A9A;
+  --border:#E2DED6;
+  --sidebar-w:68px;
+  --white:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);
+  background:var(--ink);display:flex;flex-direction:column;
+  align-items:center;padding:24px 0;z-index:200;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.s-logo{
+  font-family:'DM Mono',monospace;font-size:.75rem;color:var(--red);
+  writing-mode:vertical-rl;letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:auto;transform:rotate(180deg);
+}
+.s-nav{display:flex;flex-direction:column;gap:6px;margin-bottom:auto}
+.s-nav a{
+  width:44px;height:44px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;color:rgba(255,255,255,.35);text-decoration:none;
+  font-size:1rem;transition:.2s;position:relative;
+}
+.s-nav a:hover,.s-nav a.active{color:#fff;background:rgba(255,255,255,.08)}
+.s-nav a .tip{
+  position:absolute;left:58px;background:var(--ink);color:#fff;
+  padding:5px 10px;border-radius:6px;font-size:.72rem;font-family:'DM Mono',monospace;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;
+  border:1px solid rgba(255,255,255,.1);
+}
+.s-nav a:hover .tip{opacity:1}
+.s-socials{display:flex;flex-direction:column;gap:10px;align-items:center}
+.s-socials a{color:rgba(255,255,255,.3);font-size:.85rem;text-decoration:none;transition:.2s}
+.s-socials a:hover{color:var(--red)}
+
+/* ── MAIN ── */
+main{margin-left:var(--sidebar-w)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 420px;
+  align-items:center;
+  padding:80px 80px 80px 60px;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero-left{padding-right:60px}
+.h-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:.75rem;color:var(--muted);
+  letter-spacing:.08em;margin-bottom:32px;
+}
+.h-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1.hero-name{
+  font-size:clamp(3rem,5.5vw,5rem);font-weight:700;line-height:1;
+  letter-spacing:-.03em;margin-bottom:8px;
+}
+h1.hero-name .first{display:block}
+h1.hero-name .last{display:block;color:var(--red)}
+.hero-role{
+  font-family:'DM Mono',monospace;font-size:1rem;color:var(--muted);
+  margin-bottom:36px;margin-top:16px;
+}
+.hero-role span{color:var(--ink);font-weight:500}
+.hero-desc{
+  font-size:1.05rem;line-height:1.8;color:#4A4A5A;
+  max-width:480px;margin-bottom:48px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-main{
+  padding:13px 28px;background:var(--ink);color:#fff;
+  border-radius:8px;text-decoration:none;font-size:.9rem;
+  font-weight:600;transition:.2s;border:2px solid var(--ink);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-main:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.btn-outline{
+  padding:13px 28px;background:transparent;color:var(--ink);
+  border-radius:8px;text-decoration:none;font-size:.9rem;
+  font-weight:600;transition:.2s;border:2px solid var(--border);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+/* hero right — photo + card */
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center}
+.photo-frame{
+  width:320px;height:380px;border-radius:24px;overflow:hidden;
+  border:3px solid var(--ink);position:relative;
+  box-shadow:8px 8px 0 var(--ink);
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-frame .no-photo{
+  width:100%;height:100%;background:linear-gradient(135deg,#E8E4DC,#D0CBC0);
+  display:flex;align-items:center;justify-content:center;font-size:5rem;
+}
+.status-badge{
+  position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  background:var(--white);border:2px solid var(--ink);border-radius:30px;
+  padding:8px 20px;display:flex;align-items:center;gap:8px;
+  font-size:.8rem;font-weight:600;white-space:nowrap;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.status-badge .dot{width:8px;height:8px;background:var(--green);border-radius:50%}
+
+/* ── TICKER ── */
+.ticker{
+  background:var(--ink);color:#fff;padding:14px 0;
+  overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.ticker-inner{
+  display:flex;gap:60px;width:max-content;
+  animation:tick 20s linear infinite;
+}
+.ticker-item{
+  font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.06em;
+  display:flex;align-items:center;gap:12px;white-space:nowrap;
+}
+.ticker-item .sep{color:var(--red)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS COMMON ── */
+.section{padding:100px 60px;border-bottom:1px solid var(--border)}
+.sec-label{
+  font-family:'DM Mono',monospace;font-size:.72rem;color:var(--red);
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:40px;
+  display:flex;align-items:center;gap:12px;
+}
+.sec-label::after{content:'';height:1px;background:var(--border);flex:1;max-width:80px}
+h2.sec-title{
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:700;
+  letter-spacing:-.02em;margin-bottom:60px;line-height:1.1;
+}
+h2.sec-title em{font-style:normal;color:var(--red)}
+
+/* ── ABOUT ── */
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-bio{font-size:1rem;line-height:1.9;color:#4A4A5A}
+.about-bio p{margin-bottom:18px}
+.about-bio strong{color:var(--ink);font-weight:600}
+
+/* ── SKILLS ── */
+.skills-layout{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sk-card{
+  padding:32px;border:2px solid var(--border);border-radius:16px;
+  background:var(--white);transition:.25s;position:relative;overflow:hidden;
+}
+.sk-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;transition:.3s;
+}
+.sk-card:hover{border-color:var(--ink);box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px)}
+.sk-card:hover::before{transform:scaleX(1)}
+.sk-icon{font-size:2rem;margin-bottom:16px}
+.sk-card h3{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.sk-card p{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
+.sk-tags span{
+  padding:4px 11px;background:var(--bg);border:1.5px solid var(--border);
+  border-radius:5px;font-size:.72rem;font-family:'DM Mono',monospace;
+  color:var(--ink);
+}
+
+/* ── EDUCATION ── */
+.edu-grid{display:grid;gap:0}
+.edu-item{
+  display:grid;grid-template-columns:160px 1fr;
+  border-bottom:1px solid var(--border);padding:36px 0;
+  transition:.2s;
+}
+.edu-item:first-child{padding-top:0}
+.edu-item:last-child{border-bottom:none}
+.edu-year{
+  font-family:'DM Mono',monospace;font-size:.8rem;
+  color:var(--muted);padding-top:4px;
+}
+.edu-body h3{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.edu-body .inst{
+  font-size:.82rem;color:var(--red);font-weight:500;
+  font-family:'DM Mono',monospace;margin-bottom:10px;
+}
+.edu-body p{font-size:.88rem;color:#4A4A5A;line-height:1.7}
+
+/* ── CONTACT ── */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-left h3{font-size:1.5rem;font-weight:700;margin-bottom:16px}
+.contact-left p{font-size:.95rem;color:#4A4A5A;line-height:1.8;margin-bottom:36px}
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.c-link{
+  display:flex;align-items:center;gap:16px;padding:18px 20px;
+  border:2px solid var(--border);border-radius:12px;text-decoration:none;
+  color:var(--ink);background:var(--white);transition:.2s;
+}
+.c-link:hover{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.c-link .c-ico{
+  width:40px;height:40px;background:var(--bg);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--ink);flex-shrink:0;border:1.5px solid var(--border);
+}
+.c-link .c-txt h4{font-size:.85rem;font-weight:700;margin-bottom:2px}
+.c-link .c-txt p{font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.contact-form input,.contact-form textarea{
+  padding:14px 18px;background:var(--white);border:2px solid var(--border);
+  border-radius:10px;color:var(--ink);font-family:'Space Grotesk',sans-serif;
+  font-size:.9rem;outline:none;transition:.2s;
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--ink)}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form button{
+  padding:14px 28px;background:var(--ink);color:#fff;border:2px solid var(--ink);
+  border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;
+  transition:.2s;font-family:'Space Grotesk',sans-serif;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.contact-form button:hover{background:var(--red);border-color:var(--red)}
+
+/* ── FOOTER ── */
+footer{
+  margin-left:0;padding:32px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border);
+}
+footer p{font-size:.8rem;color:var(--muted);font-family:'DM Mono',monospace}
+.f-socials{display:flex;gap:12px}
+.f-socials a{
+  width:36px;height:36px;border:1.5px solid var(--border);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:.85rem;transition:.2s;
+}
+.f-socials a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{display:none}
+  main{margin-left:0}
+  #hero{grid-template-columns:1fr;padding:80px 24px 60px}
+  .hero-right{display:none}
+  .section{padding:70px 24px}
+  .about-layout,.contact-layout{grid-template-columns:1fr}
+  .skills-layout{grid-template-columns:1fr}
+  .edu-item{grid-template-columns:1fr;gap:6px}
+  footer{padding:24px;flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="s-logo">IFID</div>
+  <nav class="s-nav">
+    <a href="#hero" class="active"><i class="fas fa-house"></i><span class="tip">Home</span></a>
+    <a href="#about"><i class="fas fa-user"></i><span class="tip">About</span></a>
+    <a href="#skills"><i class="fas fa-code"></i><span class="tip">Skills</span></a>
+    <a href="#education"><i class="fas fa-graduation-cap"></i><span class="tip">Education</span></a>
+    <a href="#resume"><i class="fas fa-file-pdf"></i><span class="tip">Resume</span></a>
+    <a href="#contact"><i class="fas fa-paper-plane"></i><span class="tip">Contact</span></a>
+  </nav>
+  <div class="s-socials">
+    <a href="https://github.com/imamfalih62-blip" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/imamfalih/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://instagram.com/imamflhh" target="_blank"><i class="fab fa-instagram"></i></a>
+  </div>
+</aside>
+
+<main>
+  <section id="hero">
+    <div class="hero-left">
+      <div class="h-eyebrow">
+        <span class="h-dot"></span>
+        Available for projects
+      </div>
+      <h1 class="hero-name">
+        <span class="first">Imam Falih</span>
+        <span class="last">Ibnu Dar</span>
+      </h1>
+      <p class="hero-role">// <span>Information Technology Student</span> · Telkom University</p>
+      <p class="hero-desc">Lagi menempuh studi IT di Telkom University. Hobi saya mengubah ide jadi aplikasi yang enak dipakai, baik itu ngurusin logic di belakang layar atau ngerapiin tampilan di depan. Terbuka buat diskusi atau kolaborasi bareng!</p>
+      <div class="hero-actions">
+        <a href="#resume" class="btn-main"><i class="fas fa-file-pdf"></i> Unduh CV</a>
+        <a href="#contact" class="btn-outline"><i class="fas fa-envelope"></i> Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div>
+        <div class="photo-frame">
+          <img src="foto.jpg" alt="Imam Falih Ibnu Dar" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'>👨‍💻</div>'"/>
+        </div>
+        <div class="status-badge">
+          <span class="dot"></span> Open to Collaborate
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Web Development <span class="sep">✦</span></span>
+      <span class="ticker-item">Mobile Apps <span class="sep">✦</span></span>
+      <span class="ticker-item">React & React Native <span class="sep">✦</span></span>
+      <span class="ticker-item">UI/UX Design <span class="sep">✦</span></span>
+      <span class="ticker-item">Telkom University <span class="sep">✦</span></span>
+      <span class="ticker-item">Node.js <span class="sep">✦</span></span>
+      <span class="ticker-item">Flutter <span class="sep">✦</span></span>
+      <span class="ticker-item">Open to Work <span class="sep">✦</span></span>
+      <span class="ticker-item">Web Development <span class="sep">✦</span></span>
+      <span class="ticker-item">Mobile Apps <span class="sep">✦</span></span>
+      <span class="ticker-item">React & React Native <span class="sep">✦</span></span>
+      <span class="ticker-item">UI/UX Design <span class="sep">✦</span></span>
+      <span class="ticker-item">Telkom University <span class="sep">✦</span></span>
+      <span class="ticker-item">Node.js <span class="sep">✦</span></span>
+      <span class="ticker-item">Flutter <span class="sep">✦</span></span>
+      <span class="ticker-item">Open to Work <span class="sep">✦</span></span>
+    </div>
+  </div>
+
+  <section id="about" class="section">
+    <div class="sec-label">About</div>
+    <h2 class="sec-title">Kenalan dulu,<br><em>yuk!</em></h2>
+    <div class="about-layout">
+      <div class="about-bio reveal">
+        <p>Halo! Saya <strong>Imam Falih Ibnu Dar</strong>, mahasiswa <strong>Teknologi Informasi di Telkom University</strong> yang passionate membangun aplikasi web dan mobile yang benar-benar berguna.</p>
+        <p>Bagi saya, kode yang bagus bukan sekadar yang berjalan — tapi yang mudah dirawat, cepat, dan enak dipakai penggunanya. Saya suka tantangan memecahkan masalah nyata lewat teknologi.</p>
+        <p>Di luar coding, saya tertarik dengan desain UI/UX dan selalu berusaha memahami perspektif pengguna sebelum menulis satu baris kode pun.</p>
+      </div>
+      <div class="about-bio reveal">
+         <p>Saat ini saya sedang fokus mengembangkan diri di bidang <strong>Fullstack Development</strong>, menggabungkan kemampuan desain tampilan yang menarik dengan sistem backend yang kokoh.</p>
+         <p>Saya percaya bahwa belajar adalah proses seumur hidup, dan saya selalu antusias menyambut teknologi baru yang bisa mempermudah pekerjaan kita sehari-hari.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="sec-label">Skills</div>
+    <h2 class="sec-title">Yang bisa saya<br><em>kerjakan</em></h2>
+    <div class="skills-layout">
+      <div class="sk-card reveal">
+        <div class="sk-icon">🌐</div>
+        <h3>Web Development</h3>
+        <p>Membangun website yang responsif, cepat, dan modern — dari landing page sampai web app full-stack.</p>
+        <div class="sk-tags"><span>HTML/CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Tailwind</span></div>
+      </div>
+      <div class="sk-card reveal">
+        <div class="sk-icon">📱</div>
+        <h3>Mobile Development</h3>
+        <p>Membuat aplikasi mobile cross-platform yang performanya smooth dan UI-nya terasa native.</p>
+        <div class="sk-tags"><span>React Native</span><span>Flutter</span><span>Firebase</span><span>Android Studio</span></div>
+      </div>
+      <div class="sk-card reveal">
+        <div class="sk-icon">🗄️</div>
+        <h3>Backend & Database</h3>
+        <p>Merancang API dan sistem database yang efisien untuk mendukung aplikasi berskala besar.</p>
+        <div class="sk-tags"><span>Python</span><span>PHP</span><span>MySQL</span><span>REST API</span><span>SQL</span></div>
+      </div>
+      <div class="sk-card reveal">
+        <div class="sk-icon">🎨</div>
+        <h3>UI/UX Thinking</h3>
+        <p>Memahami kebutuhan pengguna dan menerjemahkannya menjadi antarmuka yang intuitif dan enak dipakai.</p>
+        <div class="sk-tags"><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>User Research</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="sec-label">Education</div>
+    <h2 class="sec-title">Perjalanan<br><em>belajar</em></h2>
+    <div class="edu-grid">
+      <div class="edu-item reveal">
+        <div class="edu-year">2023 — sekarang</div>
+        <div class="edu-body">
+          <h3>S1 Teknologi Informasi</h3>
+          <div class="inst">Telkom University</div>
+          <p>Aktif di berbagai project kampus, organisasi, dan terus memperdalam wawasan seputar teknologi masa depan.</p>
+        </div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-year">2020 — 2023</div>
+        <div class="edu-body">
+          <h3>SMA · Jurusan IPS</h3>
+          <div class="inst">SMAN 1 CIBARUSAH</div>
+          <p>Mulai belajar coding secara otodidak dan jatuh cinta dengan dunia pemrograman serta pemecahan masalah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume" class="section">
+    <div class="sec-label">Resume</div>
+    <h2 class="sec-title">Mari lihat<br><em>CV saya</em></h2>
+    <div class="about-layout" style="grid-template-columns: 1fr;">
+      <div class="sk-card reveal" style="text-align: center; max-width: 600px; margin: 0 auto; padding: 40px;">
+        <div class="sk-icon" style="font-size: 3rem;">📄</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Download CV Lengkap</h3>
+        <p style="color: var(--muted); margin-bottom: 30px;">
+          Ingin melihat detail pengalaman, keahlian teknis, dan pencapaian saya secara lengkap? 
+          Silakan unduh dokumen CV saya dalam format PDF.
+        </p>
+        <a href="CV.pdf" target="_blank" class="btn-main" style="display: inline-flex; margin: 0 auto;">
+          <i class="fas fa-download"></i> Unduh CV (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="sec-label">Contact</div>
+    <h2 class="sec-title">Ada proyek<br><em>menarik?</em></h2>
+    <div class="contact-layout">
+      <div class="contact-left reveal">
+        <h3>Yuk ngobrol!</h3>
+        <p>Saya terbuka untuk kolaborasi, freelance project, diskusi teknologi, atau sekadar berkenalan. Jangan ragu hubungi saya lewat channel di bawah ini.</p>
+        <div class="contact-links">
+          <a href="mailto:imamfalih62@gmail.com" class="c-link">
+            <div class="c-ico"><i class="fas fa-envelope"></i></div>
+            <div class="c-txt"><h4>Email</h4><p>imamfalih62@gmail.com</p></div>
+          </a>
+          <a href="https://github.com/imamfalih62-blip" target="_blank" class="c-link">
+            <div class="c-ico"><i class="fab fa-github"></i></div>
+            <div class="c-txt"><h4>GitHub</h4><p>imamfalih62-blip</p></div>
+          </a>
+          <a href="https://www.linkedin.com/in/imamfalih/" target="_blank" class="c-link">
+            <div class="c-ico"><i class="fab fa-linkedin-in"></i></div>
+            <div class="c-txt"><h4>LinkedIn</h4><p>Imam Falih Ibnu Dar</p></div>
+          </a>
+          <a href="https://instagram.com/imamflhh" target="_blank" class="c-link">
+            <div class="c-ico"><i class="fab fa-instagram"></i></div>
+            <div class="c-txt"><h4>Instagram</h4><p>@imamflhh</p></div>
+          </a>
+        </div>
+      </div>
+      
+      <form action="https://formspree.io/f/KODE_FORMSPREE_ANDA" method="POST" class="contact-form reveal">
+        <input type="text" name="nama" placeholder="Nama kamu" required/>
+        <input type="email" name="email" placeholder="Email kamu" required/>
+        <input type="text" name="subjek" placeholder="Subjek" required/>
+        <textarea name="pesan" placeholder="Ceritakan proyekmu..." required></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Kirim Pesan</button>
+      </form>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Imam Falih Ibnu Dar</p>
+    <div class="f-socials">
+      <a href="https://github.com/imamfalih62-blip" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/imamfalih/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://instagram.com/imamflhh" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</main>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Active sidebar link
+const sections = document.querySelectorAll('section[id], #hero');
+const navLinks = document.querySelectorAll('.s-nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 200) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if(a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+
+// Contact form Ajax submit (Mencegah halaman pindah/reload)
+const form = document.querySelector('.contact-form');
+if(form) {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+    btn.style.pointerEvents = 'none'; // cegah klik berkali-kali
+    
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      
+      if (response.ok) {
+        btn.innerHTML = '✅ Pesan Terkirim!';
+        btn.style.background = '#4CAF7D';
+        btn.style.borderColor = '#4CAF7D';
+        form.reset();
+      } else {
+        btn.innerHTML = '❌ Gagal Mengirim';
+        btn.style.background = '#FF4D2E';
+        btn.style.borderColor = '#FF4D2E';
+      }
+    } catch (error) {
+      btn.innerHTML = '❌ Terjadi Kesalahan';
+      btn.style.background = '#FF4D2E';
+      btn.style.borderColor = '#FF4D2E';
+    }
+    
+    // Kembalikan tombol seperti semula setelah 3 detik
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.pointerEvents = 'auto';
+    }, 3000);
+  });
+}
+</script>
+</body>
+</html>
